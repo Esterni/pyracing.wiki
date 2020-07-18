@@ -62,7 +62,7 @@ Returns all data used by the race guide page for the active seasons. Filters are
 Returns information about all laps of a race for *every* driver. The class of car can be set for multiclass races. To specify laps of a single driver, use race_laps_driver().
 ### race_laps_driver(`cust_id, sub_sess_id, sim_sess_id=ct.SimSesNum.race`)
 Returns data for all laps completed of a single driver. sim_sess_id specifies the laps from practice, qual, or race.
-### season_from_session(session_id)
+### season_from_session(`session_id`)
 Returns the `season_id` for a given `session_id`. That is this endpoints only purpose.
 ### season_standings(`season_id, race_week=-1, car_class_id=-1, club_id=-1, division=-1, start=1, end=25, sort=ct.Sort.champ_points, order=ct.Sort.descending`)
 Returns the championship point standings of a series. This is the same data found in /statsseries.jsp.
