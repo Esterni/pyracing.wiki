@@ -1,3 +1,10 @@
+# Which function for X data?
+
+Each webpage has an associated URL endpoint that is responsible for returning JSON data to be used in that page. While all pages utilize these endpoints for the data displayed, not all JSON endpoints have a webpage they are used in.
+
+**Note**: While some of these endpoints reveal data that can't be found anywhere else, others return such little information that you might wonder why they exist at all. Our goal is only to provide easy access to them, not make sense of them.
+
+## List of available functions
 ### active_op_counts(`maxCount=250, include_empty='n', custID=None`)
 Returns info for all active open practice sessions.
 ### all_subsessions(`subsession_id`)
