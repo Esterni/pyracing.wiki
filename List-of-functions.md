@@ -5,7 +5,15 @@ Each webpage has an associated URL endpoint that is responsible for returning JS
 **Note**: While some of these endpoints reveal data that can't be found anywhere else, others return such little information that you might wonder why they exist at all. Our goal is only to provide easy access to them, not make sense of them.
 
 ## List of available functions
-### active_op_counts(`maxCount=250, include_empty='n', custID=None`)
+_Function parameters are listed in the order of their position when considering positional arguments._
+### active_op_counts(**kwargs)
+
+| Param(=default) | Description |
+|:---|:---|
+|`count_max=250`|Sets the max number of results returned
+|`include_empty=‘n’`|Sets if empty results should be included
+|`cust_id=None`|Unknown purpose
+
 Returns info for all active open practice sessions.
 ### all_subsessions(`subsession_id`)
 Returns all subsession IDs related to the one provided. (IDs for the other splits)
@@ -20,28 +28,44 @@ Returns driver career stats as seen on the driver profile page.
 Returns the breakdown of career stats by year, as seen on the driver profile page.
 ##### Parameters
 **cust_id** - The cust_id of the iracing user to find stats for
-### current_seasons(`**kwargs`)
+### current_seasons(**kwargs, only_active=1)
 Returns data about all SeasonIDs. A SeasonID is unique to a series for a specific year:quarter, so in 1 year a series will have gone through 4 different SeasonIDs.  
-**Kwargs to enable/disable returned fields**  
-only_active=True  
-series_short_name=True  
-cat_id=True  
-season_id=True  
-year=True  
-quarter=True  
-series_id=True  
-active=True  
-license_eligible=True  
-is_lite=True  
-car_classes=True  
-tracks=True  
-start=True  
-end=True   
-cars=True  
-race_week=True  
-category=True  
-series_lic_group_id=True  
-car_id=True  
+
+**Setting any of these kwargs to false will hide that field in returned data**
+<table>
+<tr>
+    <td>series_short_name </td>
+    <td>cat_id </td>
+    <td>season_id </td>
+    <td>year </td>
+</tr>
+<tr>
+    <td>quarter</td>
+    <td>series_id</td>
+    <td>active</td>
+    <td>license_eligible</td>
+</tr>
+<tr>
+    <td> only_active </td>
+    <td> is_lite </td>
+    <td> car_classes </td>
+    <td> tracks </td>
+</tr>
+<tr>
+    <td>start</td>
+    <td> end </td>
+    <td> cars </td>
+    <td> race_week </td>
+</tr>
+<tr>
+    <td> category </td>
+    <td> series_lic_group_id </td>
+    <td> car_id </td>
+    <td></td>
+</tr>
+
+</table>
+
 ### driver_stats(#todo)
 Returns a list of drivers that match the given parameters. This is the backend source for /DriverLookup.Do AKA 'Driver Stats. This function can be used to search drivers by name. It is the easiest method to obtain driver information.
 ### event_results(#todo)
