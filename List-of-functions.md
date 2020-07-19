@@ -13,6 +13,13 @@ Returns all subsession IDs related to the one provided. (IDs for the other split
 Returns CarClass data by provided a CarClassID
 ### career_stats(`cust_id`)
 Returns driver career stats as seen on the driver profile page.
+####Parameters
+**cust_id** - The cust_id of the iracing user to find stats for
+
+### yearly_stats(`cust_id`)
+Returns the breakdown of career stats by year, as seen on the driver profile page.
+####Parameters
+**cust_id** - The cust_id of the iracing user to find stats for
 ### current_seasons(`**kwargs`)
 Returns data about all SeasonIDs. A SeasonID is unique to a series for a specific year:quarter, so in 1 year a series will have gone through 4 different SeasonIDs.  
 **Kwargs to enable/disable returned fields**  
@@ -39,14 +46,34 @@ car_id=True
 Returns a list of drivers that match the given parameters. This is the backend source for /DriverLookup.Do AKA 'Driver Stats. This function can be used to search drivers by name. It is the easiest method to obtain driver information.
 ### event_results(#todo)
 Returns a list of event results as seen from [My Series Results](https://members.iracing.com/membersite/member/results.jsp). Contains the summary information about the results of the event. For detailed information about a specific session, see: `subsession_data()`.
+
 ### irating(`category, cust_id`)
-Utilizes the stats_chart class to return a list of iRating values that are used in the /CareerStats charts. Accessing get_irating().current will give the most recent irating of a cust_id.
+Utilizes the stats_chart class to return a list of iRating values that are used in the /CareerStats charts. 
+Accessing irating().current() will give the most recent irating of a user.
+####Parameters
+**category** - [find category mappings here](#categories)
+**cust_id** - The cust_id of the iracing user to find iratings for.
+
+### license_class(`category, cust_id`)
+Utilizes the stats_chart class to return a list of license values that are used in the /CareerStats charts. 
+See the LicenseClass class for how to further use this data.
+####Parameters
+**category** - [find category mappings here](#categories)
+**cust_id** - The cust_id of the iracing user to find the license class for.
+
+### ttrating(`category, cust_id`)
+Utilizes the stats_chart class to return a list of ttrating values that are used in the /CareerStats charts.
+####Parameters
+**category** - [find category mappings here](#categories)
+**cust_id** - The cust_id of the iracing user to find the ttrating for.
+
 ### last_races_stats(`cust_id`)
 Returns stat summary for the driver's last 10 races as seen on the /CareerStats page.
+####Parameters
+**cust_id** - The cust_id of the iracing user to find last races stats for.
+
 ### last_series(`cust_id`)
 Returns a summary of stats about a driver's last 3 series as seen on the /CareerStats page.
-### license_class(`custID`)
-Utilizes the stats_chart class to return a list of license values that are used in the /CareerStats charts. See the LicenseClass class for how to further use this data.
 ### member_cars_driven(`cust_id`)
 Returns which cars (list of `car_id`s) the member has driven.
 ### member_division(`cust_id`)
@@ -83,9 +110,11 @@ Returns extensive data about a session. This endpoint contains data points about
 Returns championship point standings of Teams.
 ### total_registered_all() # Broken at the moment
 Returns a list of every upcoming session and the number of drivers that have registered. This data is used in the small text next to each series name in /Series.do that shows number of registered drivers for that series.
-### ttrating(`cust_id`)
-Utilizes the stats_chart class to return a list of ttrating values that are used in the /CareerStats charts.
 ### world_records(`year, quarter, car_id, track_id, cust_id`)
 Returns laptimes with the requested paramaters. Filters can also be seen on the /worldrecords.jsp page on the membersite.
-### yearly_stats(`cust_id`)
-Returns the breakdown of career stats by year, as seen on the driver profile page.
+
+#### Categories
+* 1 - Oval
+* 2 - Road
+* 3 - Dirt Oval
+* 4 - Dirt Road
