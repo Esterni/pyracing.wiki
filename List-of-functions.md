@@ -38,12 +38,12 @@ Returns driver’s career stats as seen on the [driver profile page](https://mem
 |:---|:---|
 `cust_id` | Required: Which driver’s career data to return.
 
-## yearly_stats(`cust_id`)
+## yearly_stats()
 Returns the breakdown of career stats by year, as seen on the driver profile page.
 
 | Parameters | Description |
 |:---|:---|
-
+`cust_id`|
 ## current_seasons(**kwargs, only_active=1)
 Returns data about all SeasonIDs. A SeasonID is unique to a series for a specific year:quarter, so in 1 year a series will have gone through 4 different SeasonIDs.  
 
@@ -87,6 +87,32 @@ Returns a list of drivers that match the given parameters. This is the backend s
 
 | Parameters | Description |
 |:---|:---|
+custid |
+search |
+friend |
+watched|
+recent|
+country|
+category|
+class_low|
+class_high|
+irating_low|
+irating_high|
+ttrating_low|
+ttrating_high|
+avg_start_low|
+avg_start_high|
+avg_finish_low|
+avg_finish_high|
+avg_points_low|
+avg_points_high|
+avg_inc_low|
+avg_inc_high|
+lower_bound|
+upper_bound|
+sort|
+order|
+active|
 
 ## event_results(#todo)
 Returns a list of event results as seen from [My Series Results](https://members.iracing.com/membersite/member/results.jsp). Contains the summary information about the results of the event. For detailed information about a specific session, see: `subsession_data()`.
