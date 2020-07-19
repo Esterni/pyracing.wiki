@@ -13,12 +13,12 @@ Returns all subsession IDs related to the one provided. (IDs for the other split
 Returns CarClass data by provided a CarClassID
 ### career_stats(`cust_id`)
 Returns driver career stats as seen on the driver profile page.
-####Parameters
+#### Parameters
 **cust_id** - The cust_id of the iracing user to find stats for
 
 ### yearly_stats(`cust_id`)
 Returns the breakdown of career stats by year, as seen on the driver profile page.
-####Parameters
+#### Parameters
 **cust_id** - The cust_id of the iracing user to find stats for
 ### current_seasons(`**kwargs`)
 Returns data about all SeasonIDs. A SeasonID is unique to a series for a specific year:quarter, so in 1 year a series will have gone through 4 different SeasonIDs.  
@@ -50,26 +50,26 @@ Returns a list of event results as seen from [My Series Results](https://members
 ### irating(`category, cust_id`)
 Utilizes the stats_chart class to return a list of iRating values that are used in the /CareerStats charts. 
 Accessing irating().current() will give the most recent irating of a user.
-####Parameters
+#### Parameters
 **category** - [find category mappings here](#categories)
 **cust_id** - The cust_id of the iracing user to find iratings for.
 
 ### license_class(`category, cust_id`)
 Utilizes the stats_chart class to return a list of license values that are used in the /CareerStats charts. 
 See the LicenseClass class for how to further use this data.
-####Parameters
+#### Parameters
 **category** - [find category mappings here](#categories)
 **cust_id** - The cust_id of the iracing user to find the license class for.
 
 ### ttrating(`category, cust_id`)
 Utilizes the stats_chart class to return a list of ttrating values that are used in the /CareerStats charts.
-####Parameters
+#### Parameters
 **category** - [find category mappings here](#categories)
 **cust_id** - The cust_id of the iracing user to find the ttrating for.
 
 ### last_races_stats(`cust_id`)
 Returns stat summary for the driver's last 10 races as seen on the /CareerStats page.
-####Parameters
+#### Parameters
 **cust_id** - The cust_id of the iracing user to find last races stats for.
 
 ### last_series(`cust_id`)
