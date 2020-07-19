@@ -18,7 +18,7 @@ Returns driver career stats as seen on the driver profile page.
 
 ### yearly_stats(`cust_id`)
 Returns the breakdown of career stats by year, as seen on the driver profile page.
-#### Parameters
+###### Parameters
 **cust_id** - The cust_id of the iracing user to find stats for
 ### current_seasons(`**kwargs`)
 Returns data about all SeasonIDs. A SeasonID is unique to a series for a specific year:quarter, so in 1 year a series will have gone through 4 different SeasonIDs.  
