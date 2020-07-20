@@ -20,8 +20,8 @@ If you see `kwarg=(constants)` as an argument, it is referring to `pyracing.cons
   - [car_class_by_id()](#car_class_by_id)
   - [career_stats()](#career_stats)
   - [yearly_stats()](#yearly_stats)
-  - [current_seasons(only_active=1, fields)](#current_seasonsonly_active1-fields)
-  - [driver_stats(#todo)](#driver_statstodo)
+  - [current_seasons()](#current_seasons)
+  - [driver_stats()](#driver_stats)
   - [event_results(#todo)](#event_resultstodo)
   - [irating()](#irating)
   - [license_class()](#license_class)
@@ -45,7 +45,7 @@ If you see `kwarg=(constants)` as an argument, it is referring to `pyracing.cons
   - [stats_chart()](#stats_chart)
   - [subsession_data()](#subsession_data)
   - [team_standings()](#team_standings)
-  - [total_registered_all() # Broken at the moment](#total_registered_all--broken-at-the-moment)
+  - [total_registered_all()](#total_registered_all)
   - [world_records()](#world_records)
 
 
