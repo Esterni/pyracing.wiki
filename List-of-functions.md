@@ -8,8 +8,8 @@ Each page on the iRacing Member Site has an associated URL endpoint in the form 
 
 
 # Functions
-_Parameters are in tables and listed in the order of their position._  
-If you see `kwarg=(constants)` as an argument, it is referring to `pyracing.constants.Class.values` where `Class` = kwarg and `values` = possible iRacing values for that kwarg field. 
+_Parameters are in tables and listed in the order of their position._
+If you see `kwarg=(constants)` as an argument, it is referring to `pyracing.constants.Class.values` where `Class` = kwarg and `values` = possible iRacing values for that kwarg field.
 
 
 
@@ -158,32 +158,32 @@ Returns a list of drivers that match the given parameters. This is the backend s
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id=None`| Does not affect returned data
-`search='null'`| Accepts a drivername in string format(e.g. 'Driver+Full+Name5')
-`friend=None`|    Accepts a `cust_id` and filters results to only their friend list.
-`watched=None`|   Accepts a `cust_id` and filters results to only their watched list.
-`recent=None`|    Accepts a `cust_id` and filters results to only their recent? list. (Don't know what this means yet.)
-`country='null'`| Accepts a country code from `(constants)` filtering results to only that country.
-`category=(constants)`| Selects the race discipline
-`class_low=None`| Results => license class
-`class_high=None`| Results <= license class
-`irating_low=None`| Results => irating
-`irating_high=None`| Results <= irating
-`ttrating_low=None`| 
-`ttrating_high=None`|
-`starts_avg_low=None`|
-`starts_avg_high=None`|
-`finish_avg_low=None`|
-`finish_avg_high=None`|
-`points_avg_low=None`|
-`points_avg_high=None`|
-`inc_avg_low=None`|
-`inc_avg_high=None`|
-`num_results_low=1,`|
-`num_results_high=25,`|
-`sort=(constants)`|
-`order=(constants)`|
-`active=1`|
+`search='null'`|        Accepts a drivername in string format(e.g. 'Driver+Full+Name5')
+`friend=None`|          Accepts a `cust_id` and filters results to only their friend list.
+`watched=None`|         Accepts a `cust_id` and filters results to only their watched list.
+`recent=None`|          Accepts a `cust_id` and filters results to only their recent? list. (Don't know what this means yet.)
+`country='null'`|       Accepts a country code from `(constants)` filtering results to only that country.
+`category=(constants)`| Selects the race discipline. (Default is road)
+`class_low=None`|       Return results => license class
+`class_high=None`|      Return results <= license class
+`irating_low=None`|     Return results => irating
+`irating_high=None`|    Return results <= irating
+`ttrating_low=None`|    Return results => ttrating
+`ttrating_high=None`|   Return results <= ttrating
+`starts_avg_low=None`|  Return results => starts_avg
+`starts_avg_high=None`| Return results <= starts_avg
+`finish_avg_low=None`|  Return results => finish_avg
+`finish_avg_high=None`| Return results <= finish_avg
+`points_avg_low=None`|  Return results => points_avg
+`points_avg_high=None`| Return results <= points_avg
+`inc_avg_low=None`|     Return results => incidents_avg
+`inc_avg_high=None`|    Return results <= incidents_avg
+`num_results_low=1,`|   Sets first row to return. (not zero-indexed. 1 here equals the first entry.)
+`num_results_high=25,`| Sets last row to return. (not zero-indexed. 1 here equals the first entry.)
+`sort=(constants)`|     Column of data that the list should be sorted by.
+`order=(constants)`|    Which direction to sort the data.
+`active=1`|             *Should* let you see non-active drivers with `0`, but appears that iRacing does not allow it.
+`cust_id=None`|         Does not affect returned data
 
 
 
@@ -206,8 +206,8 @@ Accessing irating.current() will give the most recent irating of a user.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`category`|
 `cust_id`| Which driver’s stats to return.
+`category`|Selects the race discipline.
 
 
 
@@ -219,8 +219,8 @@ See the LicenseClass class for how to further use this data.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`category`|
 `cust_id`| Which driver’s stats to return.
+`category`|Selects the race discipline.
 
 
 
@@ -231,8 +231,8 @@ Utilizes the stats_chart class to return a list of ttrating values that are used
 
 | Args/Kwargs| Description |
 |:---|:---|
-`category`|
 `cust_id`| Which driver’s stats to return.
+`category`|Selects the race discipline.
 
 
 
@@ -243,7 +243,7 @@ Returns stat summary for the driver's last 10 races as seen on the /CareerStats 
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`|
+`cust_id`|Which driver’s stats to return.
 
 
 
@@ -253,7 +253,7 @@ Returns a summary of stats about a driver's last 3 series as seen on the /Career
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`|
+`cust_id`|Which driver’s stats to return.
 
 
 
@@ -263,7 +263,7 @@ Returns which cars (list of `car_id`s) the member has driven.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`|
+`cust_id`|Which driver’s stats to return.
 
 
 
@@ -273,7 +273,7 @@ Returns which division the driver was in for the specified season_id. ("was" bec
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`|
+`cust_id`|Which driver’s stats to return.
 
 
 
@@ -283,8 +283,8 @@ Returns which subsession_id that a member was in from a given session_id.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`|
-`sess_num`|
+`cust_id`|Which driver to return.
+`session_id`| Which session the driver was in
 
 
 
@@ -302,13 +302,13 @@ Returns friends list for the person logged in. (gold star for least useful)
 
 
 ## next_event()
-Returns information about the next event (from the requested time) for the series_id.  
+Returns information about the next event (from the requested time) for the series_id.
 
 | Args/Kwargs| Description |
 |:---|:---|
 `series_id`|
-`event_type=ct.EventType.race`|
-`date=ct.now_unix_ms`|
+`event_type=(constants)`| Default is Race
+`date=(constants)`| Default is time that rounds down until hitting a 5 min interval. 
 
 
 
@@ -329,7 +329,7 @@ Returns the drivers best laptimes for the given carID, as seen on the /CareerSta
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`|
+`cust_id`|Which driver’s stats to return.
 `car_id`|
 
 
@@ -340,13 +340,13 @@ Returns private sessions that the driver has participated in.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`|
-`time_start_lower`|
-`time_start_upper`|
-`lower_bound=1`|
+`cust_id`|Which driver’s stats to return.
+`time_start_lower`| Return results => time
+`time_start_upper`| Return results <= time
+`lower_bound=1`| Sets first row to return. (not zero-indexed. 1 here equals the first entry.)
 `upper_bound=25`|
-`sort=ct.Sort.session_name`|
-`order=ct.Sort.ascending`|
+`sort=(constants)`| Defualt is sort by session name
+`order=(constants)`| Default is sort ascending
 
 
 
@@ -366,7 +366,7 @@ Returns information about all laps of a race for *every* driver. The class of ca
 | Args/Kwargs| Description |
 |:---|:---|
 `subsession_id`|
-`car_class_id=-1`|
+`car_class_id=None`|
 
 
 
@@ -376,9 +376,9 @@ Returns data for all laps completed of a single driver. sim_sess_id specifies th
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`|
+`cust_id`|Which driver’s stats to return.
 `subsession_id`|
-`sim_sess_id=ct.SimSesNum.race`|
+`sim_sess_id=(constants)`|
 
 
 ## season_from_session()
@@ -397,14 +397,14 @@ Returns the championship point standings of a series. This is the same data foun
 | Args/Kwargs| Description |
 |:---|:---|
 `season_id`|
-`race_week=-1`|
-`car_class_id=-1`|
-`club_id=-1`|
-`division=-1`|
-`start=1`|
-`end=25`|
-`sort=ct.Sort.champ_points`|
-`order=ct.Sort.descending`|
+`race_week=None`|
+`car_class_id=None`|
+`club_id=None`|
+`division=None`|
+`start=1`| Sets first row to return. (not zero-indexed. 1 here equals the first entry.)
+`end=25`| Sets last row to return. (not zero-indexed. 1 here equals the first entry.)
+`sort=(constants)`)|
+`order=(constants)`|
 
 
 
@@ -414,7 +414,7 @@ Returns summary info for the specified season_id and race_week. race_week only a
 | Args/Kwargs| Description |
 |:---|:---|
 `season_id`|
-`race_week`|
+`race_week`| Race week 1None3
 
 
 
@@ -423,7 +423,7 @@ Returns summary info for the specified season_id and race_week. race_week only a
 Returns a list in the form of time:value for the race category specified. It's the data used in the charts from the driver profile.
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`|
+`cust_id`|Which driver’s stats to return.
 `category`|
 `chart_type`|
 
@@ -434,8 +434,8 @@ Returns extensive data about a session. This endpoint contains data points about
 
 | Args/Kwargs| Description |
 |:---|:---|
+`cust_id`|Which driver’s stats to return.
 `subsession_id`|
-`cust_id`|
 
 
 
@@ -446,11 +446,12 @@ Returns championship point standings of Teams.
 |:---|:---|
 `season_id`|
 `car_class`|
-`car_id=-1`|
-`race_week=-1`|
+`car_id=None`|
+`race_week=None`|
 
-## total_registered_all() # Broken at the moment
-Returns a list of every upcoming session and the number of drivers that have registered. This data is used in the small text next to each series name in /Series.do that shows number of registered drivers for that series.
+## total_registered_all()
+Broken at the moment
+~~Returns a list of every upcoming session and the number of drivers that have registered. This data is used in the small text next to each series name in /Series.do that shows number of registered drivers for that series.~~
 
 | Args/Kwargs| Description |
 |:---|:---|
