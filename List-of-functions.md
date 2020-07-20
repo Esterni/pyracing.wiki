@@ -153,7 +153,7 @@ Returns data about every season. A SeasonID is unique to a series for a specific
 
 
 
-## driver_stats(#todo)
+## driver_stats()
 Returns a list of drivers that match the given parameters. This is the backend source for /DriverLookup.Do AKA 'Driver Stats'. This function can be used to search drivers by name. It is the easiest method to obtain driver information.
 
 | Args/Kwargs| Description |
