@@ -105,7 +105,7 @@ Returns the breakdown of career stats by year, as seen on the driver profile pag
 
 
 
-## current_seasons(only_active=1, fields)
+## current_seasons()
 Returns data about every season. A SeasonID is unique to a series for a specific year:quarter, so in 1 year a series will have gone through 4 different SeasonIDs.
 
 | Args/Kwargs | Description |
