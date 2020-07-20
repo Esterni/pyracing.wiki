@@ -8,7 +8,7 @@ Each page on the iRacing Member Site has an associated URL endpoint in the form 
 
 
 # Functions
-_Parameters are in tables and listed in the order of their position._
+_Parameters are in tables and listed in the order of their position._  
 If you see `kwarg=(constants)` as an argument, it is referring to `pyracing.constants.Class.values` where `Class` = kwarg and `values` = possible iRacing values for that kwarg field.
 
 
