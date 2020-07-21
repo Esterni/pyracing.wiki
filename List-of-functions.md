@@ -78,7 +78,7 @@ Table of Contents
 
 | Args/Kwargs| Description |
 |:---|:---|
-`car_class_id=`<br>Default: `0`| Which car_class to retrieve.
+`car_class_id=0`| Which car_class to retrieve.
 
 
 
@@ -109,10 +109,9 @@ Table of Contents
 
 | Args/Kwargs | Description |
 |:---|:---|
-`only_active=`<br>Default: `1` | Default returns seasons that are currently active;<br>A value of `0` returns all previous seasons in addition to currently active.
-`kwargs` | See table below for available boolean kwargs to toggle which fields you want to ignore.
+`only_active=1` | Default of `1` returns seasons that are currently active;<br>Set to `0` to include all previous seasons with the currently active.
+`kwargs` | See table below for available boolean kwargs.
 
-**Fields table** (kwargs for current_seasons())
 *Setting any of these to `=False` will hide that field in the   returned data*
 <table>
 <tr>
@@ -157,32 +156,32 @@ Returns a list of drivers that match the given parameters. This is the backend s
 
 | Args/Kwargs| Description |
 |---|:---|
-`search=`<br>Default: `'null'`|        Accepts a drivername in string format(e.g. 'Driver+Full+Name5')
-`friend=`<br>Default: `None`|          Accepts a `cust_id` and filters results to only their friend list.
-`watched=`<br>Default: `None`|         Accepts a `cust_id` and filters results to only their watched list.
-`recent=`<br>Default: `None`|          Accepts a `cust_id` and filters results to only their recent? list. (Don't know what this means yet.)
-`country=`<br>Default: `'null'`|       Accepts a country code from `(constants)` filtering results to only that country.
-`category=`<br>Default: `(constants)`| Selects the race discipline. (Default is road)
-`class_low=`<br>Default: `None`|       Return results => license class
-`class_high=`<br>Default: `None`|      Return results <= license class
-`irating_low=`<br>Default: `None`|     Return results => irating
-`irating_high=`<br>Default: `None`|    Return results <= irating
-`ttrating_low=`<br>Default: `None`|    Return results => ttrating
-`ttrating_high=`<br>Default: `None`|   Return results <= ttrating
-`starts_avg_low=`<br>Default: `None`|  Return results => starts_avg
-`starts_avg_high=`<br>Default: `None`| Return results <= starts_avg
-`finish_avg_low=`<br>Default: `None`|  Return results => finish_avg
-`finish_avg_high=`<br>Default: `None`| Return results <= finish_avg
-`points_avg_low=`<br>Default: `None`|  Return results => points_avg
-`points_avg_high=`<br>Default: `None`| Return results <= points_avg
-`inc_avg_low=`<br>Default: `None`|     Return results => incidents_avg
-`inc_avg_high=`<br>Default: `None`|    Return results <= incidents_avg
-`num_results_low=`<br>Default: `1,`|   Sets first row to return. (not zero-indexed. 1 here equals the first entry.)
-`num_results_high=`<br>Default: `25,`| Sets last row to return. (not zero-indexed. 1 here equals the first entry.)
-`sort=`<br>Default: `(constants)`|     Column of data that the list should be sorted by.
-`order=`<br>Default: `(constants)`|    Which direction to sort the data.
-`active=`<br>Default: `1`|             *Should* let you see non-active drivers with `0`, but appears that iRacing does not allow it.
-`cust_id=`<br>Default: `None`|         Does not affect returned data
+`search='null'`|        Accepts a drivername in string format(e.g. `'Driver Full Name5'`)
+`friend=None`|          Accepts a `cust_id` and filters results to only their friend list.
+`watched=None`|         Accepts a `cust_id` and filters results to only their watched list.
+`recent=None`|          Accepts a `cust_id` and filters results to only their recent? list. (Don't know what this means yet.)
+`country='null'`|       Return only drivers from a given country. Accepts values from the `CountryCode` enum in the `constants` module.<br>(e.g `constants.CountryCode.United_States.value` inputs the iRacing accepted value of `'US'`)
+`category=`<br>`Category.road.value`| Selects the race discipline. (The `Category` enum is from constants module)
+`class_low=None`|       Return results => license class
+`class_high=None`|      Return results <= license class
+`irating_low=None`|     Return results => irating
+`irating_high=None`|    Return results <= irating
+`ttrating_low=None`|    Return results => ttrating
+`ttrating_high=None`|   Return results <= ttrating
+`starts_avg_low=None`|  Return results => starts_avg
+`starts_avg_high=None`| Return results <= starts_avg
+`finish_avg_low=None`|  Return results => finish_avg
+`finish_avg_high=None`| Return results <= finish_avg
+`points_avg_low=None`|  Return results => points_avg
+`points_avg_high=None`| Return results <= points_avg
+`inc_avg_low=None`|     Return results => incidents_avg
+`inc_avg_high=None`|    Return results <= incidents_avg
+`num_results_low=1,`|   Sets first row to return. (not zero-indexed. 1 here equals the first entry.)
+`num_results_high=25,`| Sets last row to return. (not zero-indexed. 1 here equals the first entry.)
+`sort=Sort.irating.value`|     Column of data that the list should be sorted by. <br> (The `Sort` enum is from `constants` module)
+`order=Sort.descending.value`|    Which direction to sort the data. <br> (The `Sort` enum is from `constants` module)
+`active=1`|             *Should* let you see non-active drivers with `0`, but appears that iRacing does not allow it.
+`cust_id=None`|         Does not affect returned data
 
 
 
@@ -194,7 +193,36 @@ Returns a list of event results as seen from iRacing's [My Series Results](https
 
 | Args/Kwargs| Description |
 |:---|:---|
-
+`cust_id`|
+`show_races=1`<br>`show_quals=None`<br>`show_tts=None`<br>`show_ops=None`| A value of 1 includes the session type in the return.<br>A value of None excludes the session type from the results.
+`show_official=1`|
+`show_unofficial=None`|
+`show_rookie=1`|
+`show_class_d=1`|
+`show_class_c=1`|
+`show_class_b=1`|
+`show_class_a=1`|
+`show_pro=1`|
+`show_prowc=1`|
+`result_num_low=1`|
+`result_num_high=25`|
+`sort=`<br>`Sort.start_time.value`|
+`order=`<br>`Sort.descending.value`|
+`data_format='json'`| Other values are currently unknown.
+`category=`<br>`Category.road.value`|
+`year=datetime.today().year`|
+`race_week=None`|
+`track_id=None`|
+`car_class=None`|
+`car_id=None`|
+`start_low=None`|
+`start_high=None`|
+`finish_low=None`|
+`finish_high=None`|
+`incidents_low=None`|
+`incidents_high=None`|
+`points_champ_low=None`|
+`points_champ_high=None`|
 
 
 
