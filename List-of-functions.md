@@ -57,7 +57,7 @@ Table of Contents
 |:---|:---|
 |`count_max=250`|Sets the max number of results to return.
 |`include_empty='n'`| Set to `'y'` if empty results should be included.
-|`cust_id=None`| Unknown purpose, but included in iRacing
+|`cust_id=None`| Unknown purpose.
 
 
 
@@ -68,17 +68,17 @@ Table of Contents
 
 | Args/Kwargs| Description |
 |:---|:---|
-`subsession_id`| Any subsession_id
+`subsession_id`| Which subsession to return the related `subsession_id`(s) for.
 
 
 
 
 ## car_class_by_id()
->Returns a `CarClass` object from the given `car_class_id`. The default value of `0` returns a unique CarClass, "HostedAllCarsClass," but instead of cars in the `cars_in_class` attribute, it is a list of all CarClasses with attributes "name" and "id".
+>Returns a `CarClass` object from the given `car_class_id`.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`car_class_id=0`| Which car_class to retrieve.
+`car_class_id=0`| Which car_class to retrieve. The default value of `0` returns a unique CarClass: `HostedAllCarsClass`.<br> Instead of returning `car` objects in the `cars_in_class` attribute, `HostedAllCarsClass` is a list of all CarClasses with attributes "name" and "id".
 
 
 
@@ -109,7 +109,7 @@ Table of Contents
 
 | Args/Kwargs | Description |
 |:---|:---|
-`only_active=1` | Default of `1` returns seasons that are currently active;<br>Set to `0` to include all previous seasons with the currently active.
+`only_active=1` | Set to `0` to include all previous seasons *and* currently active.
 `kwargs` | See table below for available boolean kwargs.
 
 *Setting any of these to `=False` will hide that field in the   returned data*
@@ -156,31 +156,20 @@ Table of Contents
 
 | Args/Kwargs| Description |
 |---|:---|
-`search='null'`|        Accepts a drivername in string format(e.g. `'Driver Full Name5'`)
-`friend=None`|          Accepts a `cust_id` and filters results to only their friend list.
-`watched=None`|         Accepts a `cust_id` and filters results to only their watched list.
-`recent=None`|          Accepts a `cust_id` and filters results to only their recent? list. (Don't know what this means yet.)
-`country='null'`|       Return only drivers from a given country. Accepts values from the `CountryCode` enum in the `constants` module.<br>(e.g `constants.CountryCode.United_States.value` inputs the iRacing accepted value of `'US'`)
-`category=`<br>`Category.road.value`| Selects the race discipline. (The `Category` enum is from constants module)
-`class_low=None`|       Return results => license class
-`class_high=None`|      Return results <= license class
-`irating_low=None`|     Return results => irating
-`irating_high=None`|    Return results <= irating
-`ttrating_low=None`|    Return results => ttrating
-`ttrating_high=None`|   Return results <= ttrating
-`starts_avg_low=None`|  Return results => starts_avg
-`starts_avg_high=None`| Return results <= starts_avg
-`finish_avg_low=None`|  Return results => finish_avg
-`finish_avg_high=None`| Return results <= finish_avg
-`points_avg_low=None`|  Return results => points_avg
-`points_avg_high=None`| Return results <= points_avg
-`inc_avg_low=None`|     Return results => incidents_avg
-`inc_avg_high=None`|    Return results <= incidents_avg
-`num_results_low=1,`|   Sets first row to return. (not zero-indexed. 1 here equals the first entry.)
-`num_results_high=25,`| Sets last row to return. (not zero-indexed. 1 here equals the first entry.)
-`sort=Sort.irating.value`|     Column of data that the list should be sorted by. <br> (The `Sort` enum is from `constants` module)
-`order=Sort.descending.value`|    Which direction to sort the data. <br> (The `Sort` enum is from `constants` module)
+`search='null'`|        Useful for looking up a specific driver. (e.g. `'Driver Full Name5'`) <br> Also accepts partial names to return all matching drivers.
+`country='null'`|       Return only drivers from a given country. Accepted values can be found in the `CountryCode` enum from the `constants` module for convienence.
+`category=Category.road.value`| Selects the race discipline. (The `Category` enum is from the `constants` module)
+`class_low=None`<br>`class_high=None`|  Filters results by the driver's License Class.
+`irating_low=None`<br>`irating_high=None`|    Filters results by the driver's iRating.
+`ttrating_low=None`<br>`ttrating_high=None`|   Filters results by the driver's ttRating.
+`starts_avg_low=None`<br>`starts_avg_high=None`| Filters results by the driver's average starting position.
+`finish_avg_low=None`<br>`finish_avg_high=None`| Filters results by the driver's average finish position.
+`points_avg_low=None`<br>`points_avg_high=None`| Filters results by the driver's average champ points awarded.
+`inc_avg_low=None`<br>`inc_avg_high=None`|   Filters results by the driver's average incidents per race.
+`num_results_low=1`<br>`num_results_high=25`| The first result of the query to return and the last result of the query to return.
+`sort=Sort.irating.value`<br>`order=Sort.descending.value`|  How to sort and order the data. The default is to sort the data with the most recent race as the first result. The `Sort` enum is from the `constants` module.
 `active=1`|             *Should* let you see non-active drivers with `0`, but appears that iRacing does not allow it.
+`friend=None`<br>`watched=None`<br>`recent=None`|Accepts a `cust_id` to filter results to friend, watched, or recent.<br> **!Note: Only works for the currently logged in members `cust_id`.**
 `cust_id=None`|         Does not affect returned data
 
 
@@ -276,7 +265,7 @@ See the LicenseClass class for how to further use this data.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`|Which driver’s cars to return.
+`cust_id`|Which member to search for their car's driven.
 
 
 
@@ -286,8 +275,8 @@ See the LicenseClass class for how to further use this data.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`|Which driver’s division to return.
-`season_id`|Which season to look at
+`cust_id`|Which member's division to return.
+`season_id`|Which season to check for the driver's division.
 
 
 
@@ -298,8 +287,8 @@ See the LicenseClass class for how to further use this data.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`|Which driver to return.
-`session_id`| Which session the driver was in.
+`cust_id`|Which member's `subsession_id` to return.
+`session_id`| Which session to look in for the driver's subsession.
 
 
 
@@ -309,21 +298,21 @@ See the LicenseClass class for how to further use this data.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id=None`|
-`friends=1`|
-`studied=1`|
-`blacklisted=1`|
+`cust_id=None`| Returns the status info of the provided cust_id. If logged in while also providing **your** custid, it will also return the status info of your friends and studied/blacklisted drivers.
+`friends=1`| Toggles display of friends in results.
+`studied=1`| Toggles display of studied drivers in results.
+`blacklisted=1`| Toggles display of blacklisted drivers in results.
 
 
 
 
 ## next_event()
->Returns information about the next event (from the requested time) for the series_id.
+>Returns the next event for a series, from the requested time.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`series_id`|
-`event_type=EventType.race.value`| Default is Race
+`series_id`| Which series to return the next event for.
+`event_type=EventType.race.value`| Which event_type (Race, Practice) to return results for. The `EventType` enum is from the `constants` module.
 `date=now_five_min_floor()`| Default is to use the same time format that iRacing's Race Guide uses, which is the current time rounded down the previous 5 minute mark.
 
 
@@ -334,7 +323,7 @@ See the LicenseClass class for how to further use this data.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`season_id`| Which season's sessions to return.
+`season_id`| Which season to return the sessions for.
 
 
 
@@ -356,11 +345,10 @@ See the LicenseClass class for how to further use this data.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`|Which driver’s stats to return.
-`time_start_lower`<br>`time_start_upper`| Values must be in unix time converted to milliseconds
-`lower_bound=`<br>`upper_bound=`|The first result of the query to return and the last result of the query to return.
-`sort=`<br>`constants.Sort.session_name`| Which attribute to sort results by. <br>
-`order=`<br>`ct.Sort.ascending`| Default is sort ascending
+`cust_id`|Which driver’s hosted sessions to return.
+`time_start_lower`<br>`time_start_upper`| Filters results to between these times.<br>**Note**: Both fields are required for this endpoint to return data.
+`lower_bound=1`<br>`upper_bound=25`|The first result of the query to return and the last result of the query to return.
+`sort=Sort.session_name.value`<br>`order=Sort.ascending.value`| How to sort and order the data. The default is to sort the data alphabetically by `session_name`.<br>The `Sort` enum is from the `constants` module.
 
 
 
@@ -371,24 +359,15 @@ See the LicenseClass class for how to further use this data.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`unix_time=`<br>now_five_min_floor()|
-`show_rookie=`None|
-`show_class_d=`None|
-`show_class_c=`None|
-`show_class_b=`None|
-`show_class_a=`None|
-`show_class_pro=`None|
-`show_class_prowc=`None|
-`show_oval=`None|
-`show_road=`None|
-`show_dirt_oval=`None|
-`show_dirt_road=`None|
-`fixed_only=`None|
-`multiclass_only=`None|
-`meets_mpr=`None|
-`hide_unpopulated=`None|
-`hide_ineligible=`None|
-`show_official=`None|
+`rookie=None`<br>`class_d=None`<br>`class_c=None`<br>`class_b=None`<br>`class_a=None`<br>`class_pro=None`<br>`class_prowc=None`|**Filters for license classes.** <br>Setting to `0` will filter results to exclude series requiring that license.<br>Any combination is allowed.
+`oval=None`<br>`road=None`<br>`dirt_oval=None`<br>`dirt_road=None`| **Filters for race categories.**<br> Setting to `0` will filter results to exclude the category from being returned.<br>Any combination is allowed.
+`fixed_setup=None`| Set to `1` to display only fixed setup sessions. (None displays both. There is not an option to display only open setups)
+`multiclass=None`| Set to `1` to display only multiclass sessions
+`meets_mpr=None`| Set to `1` to display races that meet your MPR. (Restricted to loggedin member)
+`populated=None`| Set to `1` to display only populated sessions.
+`eligible=None`| Set to `1` to dispaly only the series you are eligible for. (Restricted to logged in member)
+`official=None`| Set to `1` to return only official race sessions.
+`time=now_five_min_floor()`| The Race Guide uses the current time (in unix milliseconds) rounded down the previous 5 minute mark as the default value. A time in the future is allowed.
 
 
 
@@ -398,8 +377,9 @@ See the LicenseClass class for how to further use this data.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`subsession_id`|
-`car_class_id=None`|
+`subsession_id`| Which subsession to return lap information for.
+`car_class_id=None`| For multiclass races, you can specify to return the lap data for a single class.
+`sim_session_type=`<br>`SimSessionType.race.value`|Which segment of a race session to return results for. (Practice, Qualify, Race)<br> The `SimSessionType` enum is from the `constants` module.
 
 
 
@@ -409,19 +389,19 @@ See the LicenseClass class for how to further use this data.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id` (arg)|  Which driver’s laps to return of the race.
-`subsession_id` (arg)| Subsession ID of the race.
-`sim_sess_id=`<br>`ct.SimSessionType` (kwarg)| Which part of the session
+`cust_id`|  Which driver’s lap data to return.
+`subsession_id`| Which subsession's data to return.
+`sim_session_type=`<br>`SimSessionType.race.value`| Which segment of a race session to return results for. (Practice, Qualify, Race)<br> The `SimSessionType` enum is from the `constants` module.
 
 
 
 
 ## season_from_session()
->Returns the `season_id` for a given `session_id`. That is this endpoints only purpose.
+>Returns a single `season_id` that the `session_id` was for.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`session_id`|
+`session_id`| Which `session_id` to return a `season_id` for
 
 
 
@@ -431,58 +411,56 @@ See the LicenseClass class for how to further use this data.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`season_id`|
-`race_week=None`|
-`car_class_id=None`|
-`club_id=None`|
-`division=None`|
-`start=1`| Sets first row to return. (not zero-indexed. 1 here equals the first entry.)
-`end=25`| Sets last row to return. (not zero-indexed. 1 here equals the first entry.)
-`sort=(constants)`|
-`order=(constants)`|
+`season_id`| Which season's champ points to return.
+`race_week=None`| Which race_week of the season to return.
+`car_class_id=None`| Filters point standings to a specific car class.
+`club_id=None`| Filters point standings to a specific club.
+`division=None`| Filters point standings to a specific division.
+`result_num_low=1`<br>`result_num_high=25`| The first result of the query to return and the last result of the query to return.
+`sort=Sort.champ_points.value`<br>`order=Sort.descending.value`|How to sort and order the data. The default is to sort the data with the most recent race as the first result. <br>The `Sort` enum is from the `constants` module.
 
 
 
 ## series_race_results()
->Returns summary info for the specified season_id and race_week. race_week only accepts a single week to return, it does not have a "return all" value.
+>Returns summary info for the specified season_id and race_week. Results are restricted to a single week per query.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`season_id`|
-`race_week`| Race week 1None3
+`season_id`| Which season's results to return.
+`race_week=1`| Which week of the season to return. iRacing restricts this endpoint to querying a single week at a time.
 
 
 
 
 ## stats_chart()
->Returns a list in the form of time:value for the race category specified. It's the data used in the charts from the driver profile.
+>Returns a list in the form of `time:value` for the race category specified.
+
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`|Which driver’s stats to return.
-`category`|
-`chart_type`|
+`cust_id`| Which driver’s chart to return.
+`category`| Which race category to return. The `Category` enum from the `constants` module provides available values.
+`chart_type`| Type of chart to return. (iRating, ttRating, and License Class) The `ChartType` enum from the `constants` module provides easy access.
 
 
 
 ## subsession_data()
->Returns extensive data about a session. This endpoint contains data points about a session that are unavailable anywhere else.
+>Returns extensive data about a session. This endpoint contains unique datapoints that are unavailable elsewhere. <br>**!Note:** The segments of a session are not seperated (Practice, Qualify, Race). Results for each driver for each segment are listed concurrently. e.g If 25 drivers participate, there will be 75 `Driver` objects returned. 25 for each session segment.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`|Which driver’s stats to return.
-`subsession_id`|
+`subsession_id`| Which subsession's data to return.
 
 
 
 ## team_standings()
->Returns championship point standings of Teams.
+>(**Not finished**) Returns championship point standings of Teams.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`season_id`|
-`car_class`|
-`car_id=None`|
-`race_week=None`|
+`season_id`| Which season's standings to return.
+`car_class_id`| Which car class to return data for. (Required to select 1 class)
+`car_id=None`| Filters results to a specific car.
+`race_week=None`| Filters results to a specific race week.
 
 ## total_registered_all()
 >Broken at the moment
@@ -493,15 +471,13 @@ See the LicenseClass class for how to further use this data.
 
 
 
-
-
 ## world_records()
 >Returns laptimes with the requested paramaters. Filters can also be seen on the /worldrecords.jsp page on the membersite.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`year`|
-`quarter`|
-`car_id`|
-`track_id`|
-`cust_id`|
+`year`| Which year to return lap records for.
+`quarter`| Which quarter/season to return lap records for.
+`car_id`| Which car to return lap records for.
+`track_id`| Which track to return lap records for.
+`cust_id=None`| Only works if cust_id matches the logged in user. Otherwise does nothing.
