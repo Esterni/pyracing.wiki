@@ -55,9 +55,9 @@ Table of Contents
 
 | Args/Kwargs | Description |
 |:---|:---|
-|`count_max=`<br>Default: `250`|Sets the max number of results to return.
-|`include_empty=`<br>Default: `'n'`| Set to `'y'` if empty results should be included.
-|`cust_id=`<br>Default: `None`| Unknown purpose, but included in iRacing
+|`count_max=`<br>Default: 250|Sets the max number of results to return.
+|`include_empty=`<br>Default: 'n'| Set to `'y'` if empty results should be included.
+|`cust_id=`<br>Default: None| Unknown purpose, but included in iRacing
 
 
 
