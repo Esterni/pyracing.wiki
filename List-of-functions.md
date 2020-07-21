@@ -1,17 +1,16 @@
 # Which function for X data?
 
-Each page on the iRacing Member Site has an associated URL endpoint in the form of `/GetSomeData` that is responsible for returning the data, in JSON format, to be styled and displayed. Each function listed here interacts with 1 of those endpoints, returning some kind of data.
+Every page on the iRacing Membersite receives its data, to be nicely displayed, from various URL endpoints in the form of `/GetSomeData` that is *usually* in JSON format.
+
+The functions below interact with 1 endpoint each and use the provided arguments as the parameters in the URL query string that we've found it accepts. It is then mapped into a class object for ease of use. (More details here)
 
 
-**Note**: While some of these endpoints reveal data that can't be found anywhere else, others return such little information that you might wonder why they exist at all. Every iRacing page has an endpoint that delivers data, but not all endpoints have an associated webpage.  **Our goal is only to provide easy access to them, not make sense of them.**
+**Note**: While some of these endpoints reveal data that can't be found anywhere else, others will return such little information that you might wonder why they exist at all. **Our primary goal is to provide accessibility to the data, not make sense of it..**
 
 
 
 # Functions
-_Parameters are in tables and listed in the order of their position._  
-If you see `kwarg=(constants)` as an argument, it is referring to `pyracing.constants.Class.values` where `Class` = kwarg and `values` = possible iRacing values for that kwarg field.
-
-
+Table of Contents
 
 - [Which function for X data?](#which-function-for-x-data)
 - [Functions](#functions)
@@ -37,6 +36,7 @@ If you see `kwarg=(constants)` as an argument, it is referring to `pyracing.cons
   - [personal_bests()](#personal_bests)
   - [private_results()](#private_results)
   - [race_guide(#todo)](#race_guidetodo)
+    - [Parameters](#parameters)
   - [race_laps_all()](#race_laps_all)
   - [race_laps_driver()](#race_laps_driver)
   - [season_from_session()](#season_from_session)
@@ -51,18 +51,20 @@ If you see `kwarg=(constants)` as an argument, it is referring to `pyracing.cons
 
 
 ## active_op_counts()
+>Returns a list of 'Open Practice' sessions that are currently active. By default only sessions with registered drivers are included. Use include_empty flag to see all sessions.
+
 | Args/Kwargs | Description |
 |:---|:---|
-|`count_max=250`|Sets the max number of results returned.
-|`include_empty='n'`| Set to `'y'` if empty results should be included. (y/n)
-|`cust_id=None`| Unknown purpose.
+|`count_max=`<br>Default: `250`|Sets the max number of results to return.
+|`include_empty=`<br>Default: `'n'`| Set to `'y'` if empty results should be included.
+|`cust_id=`<br>Default: `None`| Unknown purpose, but included in iRacing
 
 
 
 
 
 ## all_subsessions()
-Returns all subsession IDs related to the one provided. (IDs for the other splits)
+>Returns subsession IDs for any additional race splits to the one provided.
 
 | Args/Kwargs| Description |
 |:---|:---|
@@ -71,50 +73,47 @@ Returns all subsession IDs related to the one provided. (IDs for the other split
 
 
 
-
 ## car_class_by_id()
-Returns CarClass data by provided a CarClassID.
+>Returns a `CarClass` object from the given `car_class_id`. The default value of `0` returns a unique CarClass, "HostedAllCarsClass," but instead of cars in the `cars_in_class` attribute, it is a list of all CarClasses with attributes "name" and "id".
+
 | Args/Kwargs| Description |
 |:---|:---|
-`car_class_id=0`| Default of 0; Which car_class to retrieve.
+`car_class_id=`<br>Default: `0`| Which car_class to retrieve.
 
 
 
-
-
-Returns a master `car_class` that lists all other classes in the `cars_in_class` attribute containing the `class_name` and `class_id`. Inputting a specific
 ## career_stats()
-Returns driver’s career stats as seen on the [driver profile page](https://members.iracing.com/membersite/member/CareerStats.do).
+>Returns driver’s career stats as seen on the [driver profile page](https://members.iracing.com/membersite/member/CareerStats.do).
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id` | Which driver’s stats to return.
+`cust_id` | Which driver’s Career Stats to return.
 
 
 
 
 
 ## yearly_stats()
-Returns the breakdown of career stats by year, as seen on the driver profile page.
+>Returns the breakdown of career stats by year, as seen on the driver profile page.
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`| Which driver’s stats to return.
+`cust_id`| Which driver’s Yearly Stats to return.
 
 
 
 
 
 ## current_seasons()
-Returns data about every season. A SeasonID is unique to a series for a specific year:quarter, so in 1 year a series will have gone through 4 different SeasonIDs.
+>Returns a Season object for every season.
 
 | Args/Kwargs | Description |
 |:---|:---|
-`only_active=1` | `1` returns seasons that are currently active. `0` returns all previous seasons.
-**field kwargs** | See table below for available boolean kwargs to toggle which fields you want to ignore.
+`only_active=`<br>Default: `1` | Default returns seasons that are currently active;<br>A value of `0` returns all previous seasons in addition to currently active.
+`kwargs` | See table below for available boolean kwargs to toggle which fields you want to ignore.
 
-**Fields table:**
-*Setting any of these kwargs `=False` will hide that field in the returned data*
+**Fields table** (kwargs for current_seasons())
+*Setting any of these to `=False` will hide that field in the   returned data*
 <table>
 <tr>
     <td>series_short_name</td>
@@ -157,33 +156,33 @@ Returns data about every season. A SeasonID is unique to a series for a specific
 Returns a list of drivers that match the given parameters. This is the backend source for /DriverLookup.Do AKA 'Driver Stats'. This function can be used to search drivers by name. It is the easiest method to obtain driver information.
 
 | Args/Kwargs| Description |
-|:---|:---|
-`search='null'`|        Accepts a drivername in string format(e.g. 'Driver+Full+Name5')
-`friend=None`|          Accepts a `cust_id` and filters results to only their friend list.
-`watched=None`|         Accepts a `cust_id` and filters results to only their watched list.
-`recent=None`|          Accepts a `cust_id` and filters results to only their recent? list. (Don't know what this means yet.)
-`country='null'`|       Accepts a country code from `(constants)` filtering results to only that country.
-`category=(constants)`| Selects the race discipline. (Default is road)
-`class_low=None`|       Return results => license class
-`class_high=None`|      Return results <= license class
-`irating_low=None`|     Return results => irating
-`irating_high=None`|    Return results <= irating
-`ttrating_low=None`|    Return results => ttrating
-`ttrating_high=None`|   Return results <= ttrating
-`starts_avg_low=None`|  Return results => starts_avg
-`starts_avg_high=None`| Return results <= starts_avg
-`finish_avg_low=None`|  Return results => finish_avg
-`finish_avg_high=None`| Return results <= finish_avg
-`points_avg_low=None`|  Return results => points_avg
-`points_avg_high=None`| Return results <= points_avg
-`inc_avg_low=None`|     Return results => incidents_avg
-`inc_avg_high=None`|    Return results <= incidents_avg
-`num_results_low=1,`|   Sets first row to return. (not zero-indexed. 1 here equals the first entry.)
-`num_results_high=25,`| Sets last row to return. (not zero-indexed. 1 here equals the first entry.)
-`sort=(constants)`|     Column of data that the list should be sorted by.
-`order=(constants)`|    Which direction to sort the data.
-`active=1`|             *Should* let you see non-active drivers with `0`, but appears that iRacing does not allow it.
-`cust_id=None`|         Does not affect returned data
+|---|:---|
+`search=`<br>Default: `'null'`|        Accepts a drivername in string format(e.g. 'Driver+Full+Name5')
+`friend=`<br>Default: `None`|          Accepts a `cust_id` and filters results to only their friend list.
+`watched=`<br>Default: `None`|         Accepts a `cust_id` and filters results to only their watched list.
+`recent=`<br>Default: `None`|          Accepts a `cust_id` and filters results to only their recent? list. (Don't know what this means yet.)
+`country=`<br>Default: `'null'`|       Accepts a country code from `(constants)` filtering results to only that country.
+`category=`<br>Default: `(constants)`| Selects the race discipline. (Default is road)
+`class_low=`<br>Default: `None`|       Return results => license class
+`class_high=`<br>Default: `None`|      Return results <= license class
+`irating_low=`<br>Default: `None`|     Return results => irating
+`irating_high=`<br>Default: `None`|    Return results <= irating
+`ttrating_low=`<br>Default: `None`|    Return results => ttrating
+`ttrating_high=`<br>Default: `None`|   Return results <= ttrating
+`starts_avg_low=`<br>Default: `None`|  Return results => starts_avg
+`starts_avg_high=`<br>Default: `None`| Return results <= starts_avg
+`finish_avg_low=`<br>Default: `None`|  Return results => finish_avg
+`finish_avg_high=`<br>Default: `None`| Return results <= finish_avg
+`points_avg_low=`<br>Default: `None`|  Return results => points_avg
+`points_avg_high=`<br>Default: `None`| Return results <= points_avg
+`inc_avg_low=`<br>Default: `None`|     Return results => incidents_avg
+`inc_avg_high=`<br>Default: `None`|    Return results <= incidents_avg
+`num_results_low=`<br>Default: `1,`|   Sets first row to return. (not zero-indexed. 1 here equals the first entry.)
+`num_results_high=`<br>Default: `25,`| Sets last row to return. (not zero-indexed. 1 here equals the first entry.)
+`sort=`<br>Default: `(constants)`|     Column of data that the list should be sorted by.
+`order=`<br>Default: `(constants)`|    Which direction to sort the data.
+`active=`<br>Default: `1`|             *Should* let you see non-active drivers with `0`, but appears that iRacing does not allow it.
+`cust_id=`<br>Default: `None`|         Does not affect returned data
 
 
 
@@ -308,7 +307,7 @@ Returns information about the next event (from the requested time) for the serie
 |:---|:---|
 `series_id`|
 `event_type=(constants)`| Default is Race
-`date=(constants)`| Default is time that rounds down until hitting a 5 min interval. 
+`date=(constants)`| Default is time that rounds down until hitting a 5 min interval.
 
 
 
@@ -343,19 +342,38 @@ Returns private sessions that the driver has participated in.
 `cust_id`|Which driver’s stats to return.
 `time_start_lower`| Return results => time
 `time_start_upper`| Return results <= time
-`lower_bound=1`| Sets first row to return. (not zero-indexed. 1 here equals the first entry.)
-`upper_bound=25`|
-`sort=(constants)`| Defualt is sort by session name
-`order=(constants)`| Default is sort ascending
+`lower_bound=`1| Sets first row to return. Defaults to row 25
+`upper_bound=`25| Sets last row to return. Defaults to row 25.
+`sort=`<br>`constants.Sort.session_name`| Which attribute to sort results by. <br>
+`order=`<br>`ct.Sort.ascending`| Default is sort ascending
 
 
 
 ## race_guide(#todo)
 Returns all data used by the race guide page for the active seasons. Filters are identical to those found when visiting the race guide with a browser.
 
+### Parameters
+
 | Args/Kwargs| Description |
 |:---|:---|
-
+`unix_time=`<br>now_five_min_floor()|
+`show_rookie=`None|
+`show_class_d=`None|
+`show_class_c=`None|
+`show_class_b=`None|
+`show_class_a=`None|
+`show_class_pro=`None|
+`show_class_prowc=`None|
+`show_oval=`None|
+`show_road=`None|
+`show_dirt_oval=`None|
+`show_dirt_road=`None|
+`fixed_only=`None|
+`multiclass_only=`None|
+`meets_mpr=`None|
+`hide_unpopulated=`None|
+`hide_ineligible=`None|
+`show_official=`None|
 
 
 
@@ -376,9 +394,11 @@ Returns data for all laps completed of a single driver. sim_sess_id specifies th
 
 | Args/Kwargs| Description |
 |:---|:---|
-`cust_id`|Which driver’s stats to return.
-`subsession_id`|
-`sim_sess_id=(constants)`|
+`cust_id` (arg)|  Which driver’s laps to return of the race.
+`subsession_id` (arg)| Subsession ID of the race.
+`sim_sess_id=`<br>`ct.SimSessionType` (kwarg)| Which part of the session
+
+
 
 
 ## season_from_session()
@@ -403,7 +423,7 @@ Returns the championship point standings of a series. This is the same data foun
 `division=None`|
 `start=1`| Sets first row to return. (not zero-indexed. 1 here equals the first entry.)
 `end=25`| Sets last row to return. (not zero-indexed. 1 here equals the first entry.)
-`sort=(constants)`)|
+`sort=(constants)`|
 `order=(constants)`|
 
 
