@@ -225,6 +225,7 @@ See the LicenseClass class for how to further use this data. (Link to page comin
 `cust_id`| Which driver’s Yearly Stats to return.
 
 
+***
 
 # Series Data
 
@@ -288,6 +289,7 @@ See the LicenseClass class for how to further use this data. (Link to page comin
 `car_id=None`| Filters results to a specific car.
 `race_week=None`| Filters results to a specific race week.
 
+***
 
 # Session Data
 
@@ -355,6 +357,7 @@ See the LicenseClass class for how to further use this data. (Link to page comin
 | Args/Kwargs| Description |
 |:---|:---|
 
+***
 
 # Global Data
 
@@ -420,3 +423,9 @@ See the LicenseClass class for how to further use this data. (Link to page comin
 `car_id`| Which car to return lap records for.
 `track_id`| Which track to return lap records for.
 `cust_id=None`| Only works if cust_id matches the logged in user. Otherwise does nothing.
+
+***
+
+***
+
+***
